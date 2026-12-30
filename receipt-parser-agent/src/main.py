@@ -43,7 +43,8 @@ expenses: list[dict] = []
 
 def parse_receipt(sender: str, subject: str, body: str) -> dict:
     resp = openai_client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
+        reasoning_effort="none",
         messages=[{"role": "user", "content": PARSE_PROMPT.format(
             sender=sender, subject=subject, body=body
         )}],

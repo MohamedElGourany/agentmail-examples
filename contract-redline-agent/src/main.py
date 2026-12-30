@@ -44,7 +44,8 @@ def load_standard_terms(path: str = "standard_terms.json") -> str:
 
 def review_contract(contract_text: str, standard_terms: str) -> dict:
     resp = openai_client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
+        reasoning_effort="none",
         messages=[{"role": "user", "content": REVIEW_PROMPT.format(
             standard_terms=standard_terms, contract_text=contract_text
         )}],

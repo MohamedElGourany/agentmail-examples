@@ -27,7 +27,8 @@ Keep it under 150 words. Be direct, not salesy. Do not include a subject line.""
 
 def generate_outreach(name: str, role: str, company: str) -> dict:
     resp = openai_client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
+        reasoning_effort="none",
         messages=[{"role": "user", "content": OUTREACH_PROMPT.format(
             name=name, role=role, company=company
         )}],
@@ -39,7 +40,8 @@ def generate_outreach(name: str, role: str, company: str) -> dict:
 
 def classify_reply(text: str) -> str:
     resp = openai_client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
+        reasoning_effort="none",
         messages=[{"role": "user", "content": CLASSIFY_PROMPT.format(text=text)}],
         response_format={"type": "json_object"},
     )

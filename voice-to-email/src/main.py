@@ -57,7 +57,8 @@ def transcribe(audio_path: str) -> str:
 
 def clean_up_email(raw_text: str) -> str:
     resp = openai_client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
+        reasoning_effort="none",
         messages=[{"role": "user", "content": CLEANUP_PROMPT.format(text=raw_text)}],
     )
     return resp.choices[0].message.content

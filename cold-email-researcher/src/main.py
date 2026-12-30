@@ -46,7 +46,8 @@ POLL_INTERVAL = int(os.environ.get("POLL_INTERVAL_SECONDS", "60"))
 
 def llm_json(prompt: str) -> dict:
     resp = openai_client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
+        reasoning_effort="none",
         messages=[{"role": "user", "content": prompt}],
         response_format={"type": "json_object"},
     )

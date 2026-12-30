@@ -55,7 +55,8 @@ def load_attorneys(path: str = "attorneys.json") -> dict:
 
 def classify_intake(text: str) -> dict:
     resp = openai_client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
+        reasoning_effort="none",
         messages=[{"role": "user", "content": CLASSIFY_PROMPT.format(
             firm_name=FIRM_NAME, text=text
         )}],

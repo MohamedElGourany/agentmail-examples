@@ -6,7 +6,7 @@ An AI agent that receives forwarded receipt emails, extracts line items and tota
 
 - Creates an expense inbox (e.g., `expenses@agentmail.to`)
 - Monitors for forwarded receipt emails
-- Extracts vendor, date, line items, tax, and total with GPT-4o-mini
+- Extracts vendor, date, line items, tax, and total with GPT-6 Luna
 - Categorizes expenses: `travel`, `meals`, `software`, `supplies`, `other`
 - Sends a weekly expense summary to a configured recipient
 - Labels receipts: `parsed`, `categorized`, `reported`
